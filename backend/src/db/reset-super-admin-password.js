@@ -22,6 +22,9 @@ try {
   await updatePassword(userId, password);
 
   console.log('Super Admin password updated successfully.');
+console.log('Super Admin email:', user.email);
+console.log('Account role:', user.role);
+console.log('Account status:', user.status);
 } catch (error) {
   console.error(error.message);
   process.exitCode = 1;
