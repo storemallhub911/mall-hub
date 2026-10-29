@@ -27,4 +27,4 @@ jobs:
           ADMIN_EMAIL: ${{ secrets.ADMIN_EMAIL }}
           ADMIN_PASSWORD: ${{ secrets.ADMIN_PASSWORD }}
         run: |
-          npm run db:create-admin -- --email "$ADMIN_EMAIL" --password "$ADMIN_PASSWORD" --username superadmin
+          npm run db:create-admin -- --email "$ADMIN_EMAIL" --password "$ADMIN_PASSWORD" --username mallhub_owner_2026
