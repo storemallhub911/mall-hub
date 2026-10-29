@@ -1,0 +1,28 @@
+name: Reset MallHub Super Admin Password
+
+on:
+  workflow_dispatch:
+
+jobs:
+  reset-password:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Install backend dependencies
+        working-directory: backend
+        run: npm ci
+
+      - name: Reset Super Admin password
+        working-directory: backend
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          ADMIN_PASSWORD: ${{ secrets.ADMIN_PASSWORD }}
+        run: node --env-file-if-exists=.env src/db/reset-super-admin-password.js
