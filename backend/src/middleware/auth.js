@@ -8,12 +8,20 @@ if (!process.env.JWT_SECRET) {
   throw new Error('JWT_SECRET is not set. Copy .env.example to .env.');
 }
 
+
 const cookieOptions = {
   httpOnly: true,
-  sameSite: 'lax',
-  secure: process.env.NODE_ENV === 'production',
+  sameSite: 'none',
+  secure: true,
   path: '/',
 };
+
+//const cookieOptions = {
+  //httpOnly: true,
+  //sameSite: 'lax',
+  //secure: process.env.NODE_ENV === 'production',
+  //path: '/',
+//};
 
 /** The token only carries the user id — role is re-read from the DB on every request. */
 export function startSession(res, userId) {
