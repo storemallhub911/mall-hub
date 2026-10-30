@@ -141,31 +141,35 @@ export default function ContactMessagesPage() {
       {/* Message filters */}
       <div className="flex flex-wrap items-center gap-2 rounded-card border border-line bg-surface p-3">
 
-        <Segment
-          active={filter === 'all'}
-          onClick={() => setFilter('all')}
-        >
+     <Segment
+  active={filter === 'all'}
+  tone="dark"
+  onClick={() => setFilter('all')}
+>
           All
         </Segment>
 
-        <Segment
-          active={filter === 'new'}
-          onClick={() => setFilter('new')}
-        >
+       <Segment
+  active={filter === 'all'}
+  tone="dark"
+  onClick={() => setFilter('all')}
+>
           New
         </Segment>
 
-        <Segment
-          active={filter === 'read'}
-          onClick={() => setFilter('read')}
-        >
+       <Segment
+  active={filter === 'all'}
+  tone="dark"
+  onClick={() => setFilter('all')}
+>
           Read
         </Segment>
 
-        <Segment
-          active={filter === 'resolved'}
-          onClick={() => setFilter('resolved')}
-        >
+     <Segment
+  active={filter === 'all'}
+  tone="dark"
+  onClick={() => setFilter('all')}
+>
           Resolved
         </Segment>
 
