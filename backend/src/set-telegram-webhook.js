@@ -25,4 +25,17 @@ if (!result.ok) {
   throw new Error(result.description);
 }
 
-console.log('Telegram webhook registered successfully.');
+const infoResponse = await fetch(
+  `https://api.telegram.org/bot${token}/getWebhookInfo`
+);
+
+const info = await infoResponse.json();
+
+if (!info.ok) {
+  throw new Error(info.description);
+}
+
+console.log('Webhook URL:', info.result.url);
+console.log('Pending updates:', info.result.pending_update_count);
+console.log('Last delivery error:', info.result.last_error_message || 'None');
+console.log('Last delivery error date:', info.result.last_error_date || 'None');
