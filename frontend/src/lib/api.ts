@@ -135,6 +135,7 @@ export async function request<T>(
 }
 
 export const api = {
+  
   login: (body: { email: string; password: string }) =>
     request<{ user: User }>('/auth/login', { method: 'POST', body }),
   signup: (body: { email: string; password: string; firstName?: string }) =>
