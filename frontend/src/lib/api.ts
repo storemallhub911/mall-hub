@@ -273,6 +273,35 @@ resetPassword: (body: { requestToken: string; password: string }) =>
     saveSettings: (body: Pick<Settings, 'telegramSupportUrl' | 'globalWithdrawalLimit'>) =>
       request<Settings>('/admin/settings', { method: 'PUT', body }),
 
+    contactMessages: (params: {
+  status?: 'new' | 'read' | 'resolved';
+  limit?: number;
+  offset?: number;
+} = {}) =>
+  request<{
+    messages: Array<{
+      id: string;
+      name: string;
+      email: string;
+      subject: string;
+      message: string;
+      status: 'new' | 'read' | 'resolved';
+      created_at: string;
+    }>;
+    total: number;
+    limit: number;
+    offset: number;
+  }>(`/admin/contact-messages${qs(params)}`),
+
+updateContactMessage: (
+  id: string,
+  status: 'new' | 'read' | 'resolved'
+) =>
+  request(`/admin/contact-messages/${id}`, {
+    method: 'PATCH',
+    body: { status },
+  }),
+
     planRequests: (params: { scope: 'active' | 'history'; offset?: number }) =>
       request<Paged<PlanRequest> & { pending: number }>(`/admin/plan-requests${qs(params)}`),
     /** Approve activates the contract; reject refunds its price to the member. */
