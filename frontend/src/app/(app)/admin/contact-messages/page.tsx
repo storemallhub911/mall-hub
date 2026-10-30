@@ -131,53 +131,49 @@ export default function ContactMessagesPage() {
 
   return (
     <div className="space-y-6">
-
-      {/* Page heading */}
       <AdminPageHeader
         title="Contact Messages"
         subtitle="Messages submitted through the public Contact Us form."
       />
 
       {/* Message filters */}
-{/* Message filters */}
-<div className="flex flex-wrap items-center gap-2 rounded-card border border-line bg-surface p-3">
-  <Segment
-    active={filter === 'all'}
-    tone="dark"
-    onClick={() => setFilter('all')}
-  >
-    All
-  </Segment>
+      <div className="flex flex-wrap items-center gap-2 rounded-card border border-line bg-surface p-3">
+        <Segment
+          active={filter === 'all'}
+          tone="dark"
+          onClick={() => setFilter('all')}
+        >
+          All
+        </Segment>
 
-  <Segment
-    active={filter === 'new'}
-    tone="dark"
-    onClick={() => setFilter('new')}
-  >
-    New
-  </Segment>
+        <Segment
+          active={filter === 'new'}
+          tone="dark"
+          onClick={() => setFilter('new')}
+        >
+          New
+        </Segment>
 
-  <Segment
-    active={filter === 'read'}
-    tone="dark"
-    onClick={() => setFilter('read')}
-  >
-    Read
-  </Segment>
+        <Segment
+          active={filter === 'read'}
+          tone="dark"
+          onClick={() => setFilter('read')}
+        >
+          Read
+        </Segment>
 
-  <Segment
-    active={filter === 'resolved'}
-    tone="dark"
-    onClick={() => setFilter('resolved')}
-  >
-    Resolved
-  </Segment>
+        <Segment
+          active={filter === 'resolved'}
+          tone="dark"
+          onClick={() => setFilter('resolved')}
+        >
+          Resolved
+        </Segment>
 
-  <span className="ml-auto text-sm text-muted">
-    {total} {total === 1 ? 'message' : 'messages'}
-  </span>
-</div>
-
+        <span className="ml-auto text-sm text-muted">
+          {total} {total === 1 ? 'message' : 'messages'}
+        </span>
+      </div>
 
       {/* Error message */}
       {error && (
@@ -195,31 +191,22 @@ export default function ContactMessagesPage() {
           <Skeleton className="h-44 w-full" />
         </div>
       ) : !error && messages.length === 0 ? (
-
-        /* Empty state */
         <div className="rounded-card border border-line bg-surface p-8">
           <EmptyState
             title="No contact messages yet."
             hint="Messages submitted through the public Contact Us form will appear here."
           />
         </div>
-
       ) : (
-
-        /* Contact messages */
         <div className="space-y-4">
-
           {messages.map((message) => (
             <article
               key={message.id}
               className="rounded-card border border-line bg-surface p-5 shadow-card"
             >
-
               {/* Sender information */}
               <div className="flex flex-wrap items-start justify-between gap-4">
-
                 <div className="min-w-0">
-
                   <h2 className="break-words text-base font-semibold text-ink">
                     {message.subject}
                   </h2>
@@ -234,36 +221,29 @@ export default function ContactMessagesPage() {
                   >
                     {message.email}
                   </a>
-
                 </div>
 
-                {/* Current status */}
                 <span
                   className={`shrink-0 rounded-full border px-3 py-1 text-xs font-semibold capitalize ${statusStyle(message.status)}`}
                 >
                   {message.status}
                 </span>
-
               </div>
 
               {/* Full message */}
               <div className="mt-4 rounded-xl bg-cream p-4">
-
                 <p className="whitespace-pre-wrap break-words text-sm leading-6 text-ink">
                   {message.message}
                 </p>
-
               </div>
 
               {/* Date and status controls */}
               <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-line pt-4">
-
                 <p className="text-xs text-muted">
                   Submitted: {formatDate(message.created_at)}
                 </p>
 
                 <div className="flex flex-wrap items-center gap-2">
-
                   <label
                     htmlFor={`status-${message.id}`}
                     className="text-xs font-medium text-muted"
@@ -293,18 +273,14 @@ export default function ContactMessagesPage() {
                       Saving...
                     </span>
                   )}
-
                 </div>
-
               </div>
-
             </article>
           ))}
 
           {/* Load more */}
           {messages.length < total && (
             <div className="flex justify-center pt-2">
-
               <AdminButton
                 variant="outline"
                 onClick={() => loadMessages(offset)}
@@ -314,13 +290,10 @@ export default function ContactMessagesPage() {
                   ? 'Loading...'
                   : 'Load more messages'}
               </AdminButton>
-
             </div>
           )}
-
         </div>
       )}
-
     </div>
   );
 }
