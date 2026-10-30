@@ -186,7 +186,7 @@ router.post('/forgot-password', async (req, res) => {
 });
 
 // CHECK RESET REQUEST STATUS
-router.post('/forgot-password/status', async (req, res) => {
+router.post('/forgot-password', passwordResetRateLimit, async (req, res) => {
   const token = String(req.body?.requestToken ?? '');
 
   if (!/^[a-f0-9]{64}$/i.test(token)) {
