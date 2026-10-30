@@ -20,6 +20,33 @@ import { sendTelegramMessage } from '../telegram.js';
 import { fail, ok } from './respond.js';
 
 const router = Router();
+const resetAttempts = new Map();
+
+function passwordResetRateLimit(req, res, next) {
+  const ip = req.ip || req.socket.remoteAddress || 'unknown';
+  const now = Date.now();
+  const windowMs = 15 * 60 * 1000;
+  const maxAttempts = 3;
+
+  let record = resetAttempts.get(ip);
+
+  if (!record || now - record.startedAt >= windowMs) {
+    record = { count: 0, startedAt: now };
+  }
+
+  if (record.count >= maxAttempts) {
+    return fail(
+      res,
+      429,
+      'Too many password reset requests. Please try again in 15 minutes.'
+    );
+  }
+
+  record.count += 1;
+  resetAttempts.set(ip, record);
+
+  next();
+}
 
 const hashToken = (token) =>
   createHash('sha256').update(token).digest('hex');
