@@ -453,8 +453,21 @@ export function Faqs() {
 
 const FOOTER = [
   { title: 'Platform', links: NAV.slice(0, 3) },
-  { title: 'Company', links: [{ href: '#faqs', label: 'FAQs' }, { href: '/login', label: 'Log In' }] },
-  { title: 'Account', links: [{ href: '/signup', label: 'Create account' }, { href: '/login', label: 'Sign in' }] },
+  {
+    title: 'Company',
+    links: [
+      { href: '#faqs', label: 'FAQs' },
+      { href: '/contact', label: 'Contact Us' },
+      { href: '/login', label: 'Log In' },
+    ],
+  },
+  {
+    title: 'Account',
+    links: [
+      { href: '/signup', label: 'Create account' },
+      { href: '/login', label: 'Sign in' },
+    ],
+  },
 ];
 
 export function Footer() {
