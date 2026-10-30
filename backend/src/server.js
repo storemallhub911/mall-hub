@@ -2,6 +2,9 @@ import express from 'express';
 import cookieParser from 'cookie-parser';
 import cors from 'cors';
 import routes from './routes/index.js';
+import telegramWebhook from './routes/telegram-webhook.js';
+app.use(cookieParser());
+app.use('/api/telegram/webhook', telegramWebhook);
 
 const app = express();
 const PORT = process.env.PORT || 4000;
