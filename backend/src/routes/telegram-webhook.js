@@ -44,9 +44,10 @@ router.post('/', async (req, res) => {
 
   try {
     const chatId = String(callback.message?.chat?.id ?? '');
-    const adminChatId = String(process.env.TELEGRAM_CHAT_ID ?? '');
+const senderId = String(callback.from?.id ?? '');
+const adminChatId = String(process.env.TELEGRAM_CHAT_ID ?? '');
 
-    if (chatId !== adminChatId) {
+if (chatId !== adminChatId || senderId !== adminChatId) { {
       await telegramRequest('answerCallbackQuery', {
         callback_query_id: callback.id,
         text: 'You are not authorized.',
