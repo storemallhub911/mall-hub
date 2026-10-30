@@ -141,7 +141,22 @@ export const api = {
     request<{ user: User }>('/auth/signup', { method: 'POST', body }),
   logout: () => request<{ message: string }>('/auth/logout', { method: 'POST' }),
   forgotPassword: (body: { email: string }) =>
-    request<{ message: string }>('/auth/forgot-password', { method: 'POST', body }),
+  request<{ message: string; requestToken: string }>(
+    '/auth/forgot-password',
+    { method: 'POST', body }
+  ),
+
+checkPasswordResetStatus: (requestToken: string) =>
+  request<{ status: string }>(
+    '/auth/forgot-password/status',
+    { method: 'POST', body: { requestToken } }
+  ),
+
+resetPassword: (body: { requestToken: string; password: string }) =>
+  request<{ message: string }>(
+    '/auth/reset-password',
+    { method: 'POST', body }
+  ),
 
   me: () => request<User>('/me'),
   updateProfile: (body: Record<string, unknown>) =>
