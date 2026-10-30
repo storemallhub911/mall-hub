@@ -135,7 +135,17 @@ export async function request<T>(
 }
 
 export const api = {
-  
+  submitContact: (body: {
+    name: string;
+    email: string;
+    subject: string;
+    message: string;
+  }) =>
+    request<{ message: string; id: string; createdAt: string }>(
+      '/contact',
+      { method: 'POST', body }
+    ),
+
   login: (body: { email: string; password: string }) =>
     request<{ user: User }>('/auth/login', { method: 'POST', body }),
   signup: (body: { email: string; password: string; firstName?: string }) =>
