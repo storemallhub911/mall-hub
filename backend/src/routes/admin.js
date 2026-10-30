@@ -552,6 +552,78 @@ router.delete('/products/:productId', async (req, res) => {
 });
 
 /* --------------------------------------------------------------- plans */
+/* ------------------------------------------------------ contact messages */
+
+/** List public contact form submissions. */
+router.get('/contact-messages', async (req, res) => {
+  const { status } = req.query;
+
+  if (status && !['new', 'read', 'resolved'].includes(status)) {
+    return fail(res, 400, 'Unknown message status.');
+  }
+
+  const { limit, offset } = page(req.query, 30);
+
+  const values = [];
+  let where = '';
+
+  if (status) {
+    values.push(status);
+    where = 'WHERE status = $1';
+  }
+
+  const result = await pool.query(
+    `SELECT id, name, email, subject, message, status, created_at
+     FROM contact_messages
+     ${where}
+     ORDER BY created_at DESC
+     LIMIT $${values.length + 1}
+     OFFSET $${values.length + 2}`,
+    [...values, limit, offset]
+  );
+
+  const countResult = await pool.query(
+    `SELECT COUNT(*)::int AS total
+     FROM contact_messages
+     ${where}`,
+    values
+  );
+
+  ok(res, {
+    messages: result.rows,
+    total: countResult.rows[0].total,
+    limit,
+    offset,
+  });
+});
+
+/** Update a contact message's status. */
+router.patch('/contact-messages/:messageId', async (req, res) => {
+  const { messageId } = req.params;
+  const { status } = req.body ?? {};
+
+  if (!UUID_PATTERN.test(messageId)) {
+    return fail(res, 404, 'Contact message not found.');
+  }
+
+  if (!['new', 'read', 'resolved'].includes(status)) {
+    return fail(res, 400, 'Choose a valid message status.');
+  }
+
+  const result = await pool.query(
+    `UPDATE contact_messages
+     SET status = $1
+     WHERE id = $2
+     RETURNING id, name, email, subject, message, status, created_at`,
+    [status, messageId]
+  );
+
+  if (!result.rowCount) {
+    return fail(res, 404, 'Contact message not found.');
+  }
+
+  ok(res, result.rows[0]);
+});
 
 const MAX_PLAN_NAME_LENGTH = 120;
 const MAX_PLAN_TAG_LENGTH = 40;
