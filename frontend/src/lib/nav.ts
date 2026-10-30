@@ -60,6 +60,7 @@ export const adminNavItems: {
   { slug: 'plan-requests', label: 'Plan requests', title: 'Plan Requests', icon: SwapIcon, built: true },
   { slug: 'financials', label: 'Financials', title: 'Financials', icon: SwapIcon, built: true },
   { slug: 'messages', label: 'Messages', title: 'Messages', icon: ChatIcon, built: true, unread: true },
+  { slug: 'contact-messages', label: 'Contact Messages', title: 'Contact Messages', icon: ChatIcon, built: true },
   { slug: 'balance', label: 'My Balance', title: 'My Balance', icon: WalletIcon, built: true, only: 'sub_admin' },
   { slug: 'banners', label: 'Banners', title: 'Banners', icon: ImageIcon, built: true, only: 'super_admin' },
   { slug: 'wallets', label: 'Wallets', title: 'Wallets & Support', icon: WalletIcon, built: true, only: 'super_admin' },
