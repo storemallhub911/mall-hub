@@ -17,19 +17,18 @@ app.use(
 app.use(express.json());
 app.use(cookieParser());
 
-// Telegram webhook
 app.use('/api/telegram/webhook', telegramWebhook);
 
 app.get('/health', (req, res) => res.json({ status: 'ok' }));
 
 app.use('/api', routes);
 
-app.use((req, res) =>
+app.use((req, res) => {
   res.status(404).json({
     success: false,
     message: "We couldn't find what you were looking for.",
-  })
-);
+  });
+});
 
 app.use((err, req, res, next) => {
   console.error(err);
