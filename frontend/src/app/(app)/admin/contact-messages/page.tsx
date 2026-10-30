@@ -139,44 +139,45 @@ export default function ContactMessagesPage() {
       />
 
       {/* Message filters */}
-      <div className="flex flex-wrap items-center gap-2 rounded-card border border-line bg-surface p-3">
+{/* Message filters */}
+<div className="flex flex-wrap items-center gap-2 rounded-card border border-line bg-surface p-3">
+  <Segment
+    active={filter === 'all'}
+    tone="dark"
+    onClick={() => setFilter('all')}
+  >
+    All
+  </Segment>
 
-     <Segment
-  active={filter === 'all'}
-  tone="dark"
-  onClick={() => setFilter('all')}
->
-          All
-        </Segment>
+  <Segment
+    active={filter === 'new'}
+    tone="dark"
+    onClick={() => setFilter('new')}
+  >
+    New
+  </Segment>
 
-       <Segment
-  active={filter === 'all'}
-  tone="dark"
-  onClick={() => setFilter('all')}
->
-          New
-        </Segment>
+  <Segment
+    active={filter === 'read'}
+    tone="dark"
+    onClick={() => setFilter('read')}
+  >
+    Read
+  </Segment>
 
-       <Segment
-  active={filter === 'all'}
-  tone="dark"
-  onClick={() => setFilter('all')}
->
-          Read
-        </Segment>
+  <Segment
+    active={filter === 'resolved'}
+    tone="dark"
+    onClick={() => setFilter('resolved')}
+  >
+    Resolved
+  </Segment>
 
-     <Segment
-  active={filter === 'all'}
-  tone="dark"
-  onClick={() => setFilter('all')}
->
-          Resolved
-        </Segment>
+  <span className="ml-auto text-sm text-muted">
+    {total} {total === 1 ? 'message' : 'messages'}
+  </span>
+</div>
 
-        <span className="ml-auto text-sm text-muted">
-          {total} {total === 1 ? 'message' : 'messages'}
-        </span>
-      </div>
 
       {/* Error message */}
       {error && (
