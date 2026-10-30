@@ -16,10 +16,12 @@ import auth from './auth.js';
 import messages from './messages.js';
 import { fail } from './respond.js';
 import user from './user.js';
-
+import contact from './contact.js';
+router.use('/auth', auth);
 const router = Router();
 
 router.use('/auth', auth);
+router.use('/contact', contact);
 
 router.use(requireAuth);
 router.use(account);
