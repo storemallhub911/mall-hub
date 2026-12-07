@@ -57,8 +57,8 @@ export function Hero() {
 
         <div className="px-5 pb-16 pt-28 sm:px-8 sm:pb-24 sm:pt-36 lg:pt-40">
           <h1 className="max-w-[640px] text-[38px] font-normal leading-[1.08] tracking-tight sm:text-[52px]">
-            <span className="text-white/60">Explore Product Markets Through</span>{' '}
-            A Structured Trade Workflow.
+            <span className="text-white/60">Turn Global Products Into</span>{' '}
+            Smarter Resale Opportunities.
           </h1>
           <p className="mt-6 max-w-[460px] text-[13px] leading-relaxed text-white/80 sm:text-sm">
             Browse a product catalog, compare marketplace prices and walk through purchase, listing
