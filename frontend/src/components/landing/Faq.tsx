@@ -6,27 +6,27 @@ import { cn } from '@/lib/cn';
 const FAQS = [
   {
     q: 'What is MallHub?',
-    a: 'MallHub is a final-year academic project that models a product-trading workflow: browsing a catalog, purchasing product lots, listing them for sale and recording each step in a ledger.',
+    a: 'MallHub is the platform helps users discover and manage potential product resale opportunities identified through AI-powered analysis of online marketplace listings and pricing.',
   },
   {
-    q: 'Is any real money involved?',
-    a: 'No. Every balance, deposit, order and figure in this demo is simulated seed data. The platform does not accept, hold or pay out real funds.',
+    q: 'Where does the product information come from?',
+    a: 'The system analyzes publicly available product and pricing information from multiple e-commerce marketplaces and online retail sources.',
   },
   {
-    q: 'Does MallHub guarantee profits?',
-    a: 'No. Nothing in this project promises returns. Order margins shown in the demo are sample values set by an administrator to exercise the workflow.',
+    q: 'How does the AI identify opportunities?',
+    a: 'The system compares product listings and pricing information across different sources to identify products that may have a meaningful price difference between marketplaces.',
   },
   {
-    q: 'What roles does the platform support?',
-    a: 'Three: super-admins manage everything, sub-admins manage only the members, plans and products they created, and users work through their own order queue and ledger.',
+    q: 'Do I need to run advertisements?',
+    a: 'No advertising campaigns are required for the product discovery process. It focuses on identifying products and potential resale opportunities based on marketplace pricing data.',
   },
   {
-    q: 'How are transactions tracked?',
-    a: 'Every purchase, sale, adjustment and settlement is written to a per-user ledger, and admin actions are recorded in an audit log.',
+    q: 'Is every product guaranteed to generate a profit?',
+    a: 'A displayed price difference represents a potential opportunity, guaranteed return. Prices, availability, fees, demand, and other market conditions can change.',
   },
   {
-    q: 'What is it built with?',
-    a: 'A Next.js 15 and Tailwind CSS frontend, and an Express API backed by PostgreSQL with role-based authentication.',
+    q: 'How can I track my transactions?',
+    a: 'Your account dashboard provides information about available products, purchases, active transactions, completed transactions, and other relevant account activity.',
   },
 ];
 
