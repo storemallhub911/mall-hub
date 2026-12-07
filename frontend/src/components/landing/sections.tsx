@@ -61,8 +61,8 @@ export function Hero() {
             Smarter Resale Opportunities.
           </h1>
           <p className="mt-6 max-w-[460px] text-[13px] leading-relaxed text-white/80 sm:text-sm">
-            Browse a product catalog, compare marketplace prices and walk through purchase, listing
-            and settlement in one dashboard. Built as an academic demo with simulated data.
+            Our system analyzes product listings and pricing information from multiple major e-commerce marketplaces,
+            helping you discover products that may have attractive price differences.
           </p>
           <Link href="/signup" className={`${lightButton} mt-8 px-7 py-3.5`}>
             Get Started <Arrow />
@@ -102,8 +102,8 @@ export function Intro() {
         A smarter way to manage every stage of the trade cycle.
       </h2>
       <p className="mt-6 max-w-[580px] text-[13px] leading-relaxed text-ink/80 sm:text-sm">
-        MallHub brings the operational side of digital trade into one structured platform, giving
-        users visibility over their activity from funding through to settlement.
+        MallHub uses AI to hunt products across Amazon, Alibaba, and other marketplaces, 
+        bringing product discovery, buying, selling, and marketplace management together in one centralized platform.
       </p>
 
       <div className="mt-12 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
