@@ -495,8 +495,8 @@ export function Footer() {
         ))}
       </div>
       <div className="mx-auto flex max-w-[1850px] flex-col gap-2 border-x border-t border-white/5 px-5 py-6 text-[11px] text-white/55 sm:flex-row sm:justify-between sm:px-8">
-        <p>© {new Date().getFullYear()} MallHub. Final-year academic project.</p>
-        <p>Simulated demo. No real funds are accepted or paid out.</p>
+        <p>© {new Date().getFullYear()} MallHub. AI Powered Product Hunting.</p>
+        <p>World Wide. Crypto! Real funds are accepted & paid out.</p>
       </div>
     </footer>
   );
