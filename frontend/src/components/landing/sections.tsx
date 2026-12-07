@@ -81,16 +81,16 @@ const INTRO_CARDS = [
     body: 'Designed with layered security and controlled operational processes to help protect accounts, transactions, and deposited assets.',
   },
   {
-    title: 'Global Market Opportunities',
-    body: 'Access a structured environment for discovering and participating in opportunities across high-demand retail and digital markets.',
+    title: 'Intelligent Product Discovery',
+    body: 'Our AI analyzes product listings and market pricing to identify products with potential price differences across online marketplaces.',
   },
   {
-    title: 'Streamlined Execution',
-    body: 'Move through funding, opportunity selection, trade processing, and settlement through a single operational workflow.',
+    title: 'Global Marketplace Insights',
+    body: 'Access product opportunities identified across major e-commerce marketplaces and online retailers.',
   },
   {
-    title: 'Transparent Tracking',
-    body: 'Keep track of balances, active activity, transactions, and settlement information from one centralized dashboard.',
+    title: 'Resale Tracking',
+    body: 'Monitor purchases, resale activity, transaction status, and account performance from your dashboard.',
   },
 ];
 
@@ -135,10 +135,10 @@ const SAMPLE_ROWS = [
 ];
 
 const PLATFORM_FEATURES = [
-  { title: 'Account Overview', body: 'Monitor your balance, active orders and recent account activity at a glance.' },
-  { title: 'Order Tracking', body: 'Review assigned product orders and their details before purchasing.' },
-  { title: 'Trade Activity', body: 'Keep a clear record of active and completed trade operations.' },
-  { title: 'Settlement Tracking', body: 'Follow each transaction from execution through completion.' },
+  { title: 'Account Overview', body: 'View your account balance, transaction history, overall marketplace activity from one place.' },
+  { title: 'Opportunity Tracking', body: 'Review available products, purchase prices, selling prices, potential margins before proceeding.' },
+  { title: 'Product Activity', body: 'Keep track of products currently being processed, purchased, resold, or completed.' },
+  { title: 'Transaction Tracking', body: 'Follow every transaction from purchase through completion with clear status updates.' },
 ];
 
 export function PlatformPreview() {
