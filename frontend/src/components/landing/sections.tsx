@@ -321,9 +321,9 @@ export function HowItWorks() {
 /* ----------------------------------------------------------- security */
 
 const SECURITY = [
-  { title: 'Layered Protection', body: 'Session cookies, hashed passwords and role checks on every API route protect account access.' },
-  { title: 'Controlled Transactions', body: 'Deposit and withdrawal requests require admin approval before any balance changes.' },
-  { title: 'Secure Infrastructure', body: 'The server validates ownership on every request, never trusting the role or owner sent by the client.' },
+  { title: 'Layered Protection', body: 'Session cookies, hashed passwords and role checks is end to end encrypted by blockchain.' },
+  { title: 'Controlled Transactions', body: 'Deposit and withdrawal requests are encrypted by blockchain and AI Powered.' },
+  { title: 'Secure Infrastructure', body: '“Potects your data and transactions with secure infrastructure, advanced encryption, and reliable system protection.' },
   { title: 'Transparent Activity', body: 'Review account activity and transaction history so you always know where things stand.' },
 ];
 
