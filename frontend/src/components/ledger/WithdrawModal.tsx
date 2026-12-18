@@ -51,7 +51,7 @@ export function WithdrawModal({
       open={open}
       onClose={onClose}
       title="Withdraw USD"
-      subtitle="Secure network • Admin audited"
+      subtitle="Secure network • Ai Automated Audited"
       footer={
         <Button size="lg" fullWidth loading={submitting} disabled={needsPin} onClick={submit}>
           Submit Withdrawal Request
