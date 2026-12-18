@@ -43,7 +43,6 @@ export function Hero() {
     </Link>
   </li>
 ))}
-              ))}
             </ul>
           </nav>
           <div className="flex items-center gap-4 text-[13px]">
