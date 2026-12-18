@@ -174,8 +174,8 @@ function Stepper({ step }: { step: number }) {
             aria-current={step === n ? 'step' : undefined}
             className={cn(
               'flex h-10 w-10 items-center justify-center rounded-xl text-[14px] font-black',
-              step === n && 'bg-gold text-ink shadow-[0_8px_16px_-8px_rgba(217,180,90,0.9)]',
-              step > n && 'bg-black text-gold',
+              step === n && 'bg-brand-600 text-white shadow-[0_8px_16px_-8px_rgba(46,122,88,0.55)]',
+              step > n && 'bg-brand-800 text-white',
               step < n && 'bg-black/[0.07] text-subtle'
             )}
           >
@@ -207,7 +207,7 @@ function PrimaryButton({
       onClick={onClick}
       disabled={disabled || loading}
       className={cn(
-        'flex items-center justify-center gap-2 rounded-2xl bg-black px-6 py-5 text-[13px] font-extrabold uppercase tracking-[0.18em] text-gold shadow-[0_14px_28px_-16px_rgba(0,0,0,0.9)] transition-colors hover:bg-black/85 disabled:cursor-not-allowed disabled:bg-black/50 disabled:shadow-none',
+        'flex items-center justify-center gap-2 rounded-2xl bg-brand-700 px-6 py-5 text-[13px] font-extrabold uppercase tracking-[0.18em] text-white shadow-[0_14px_28px_-16px_rgba(20,64,45,0.55)] transition-colors hover:bg-brand-800 disabled:cursor-not-allowed disabled:bg-brand-700/50 disabled:shadow-none',
         className
       )}
     >
@@ -269,7 +269,7 @@ function AmountStep({
             placeholder="e.g. 1000"
             value={amount}
             onChange={(e) => onChange(e.target.value)}
-            className="w-full rounded-2xl border border-black/10 bg-white py-5 pl-14 pr-5 text-[24px] font-black text-ink placeholder:text-subtle/70 focus:border-black/40 focus:outline-none focus:ring-4 focus:ring-gold/20"
+            className="w-full rounded-2xl border border-black/10 bg-white py-5 pl-14 pr-5 text-[24px] font-black text-ink placeholder:text-subtle/70 focus:border-brand-500 focus:outline-none focus:ring-4 focus:ring-brand-500/15"
           />
         </div>
         <p className="mt-3 pl-1 text-[12px] text-subtle">Minimum deposit {formatCurrency(MIN_DEPOSIT)}.</p>
@@ -327,7 +327,7 @@ function WalletStep({
               onClick={() => onSelect(wallet.id)}
               className={cn(
                 'flex w-full items-center gap-4 rounded-3xl border bg-[#fafafa] p-4 text-left transition-colors sm:p-5',
-                checked ? 'border-ink ring-1 ring-ink' : 'border-black/[0.05] hover:border-black/20'
+                checked ? 'border-brand-600 ring-1 ring-brand-600 bg-brand-50' : 'border-black/[0.05] hover:border-brand-300'
               )}
             >
               <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-black/10 bg-white text-ink sm:h-14 sm:w-14">
@@ -346,10 +346,10 @@ function WalletStep({
                 aria-hidden
                 className={cn(
                   'flex h-7 w-7 shrink-0 items-center justify-center rounded-full border-2',
-                  checked ? 'border-ink bg-ink' : 'border-black/20'
+                  checked ? 'border-brand-600 bg-brand-600' : 'border-black/20'
                 )}
               >
-                {checked && <span className="h-2.5 w-2.5 rounded-full bg-gold" />}
+                {checked && <span className="h-2.5 w-2.5 rounded-full bg-brand-600" />}
               </span>
             </button>
           );
@@ -414,9 +414,9 @@ function PaymentStep({
 
   return (
     <div className="mt-7">
-      <section className="rounded-3xl border border-gold/20 bg-[#1c1c1c] p-5 text-white shadow-[0_20px_40px_-24px_rgba(0,0,0,0.9)] sm:p-7">
+      <section className="rounded-3xl border border-brand-700/30 bg-brand-900 p-5 text-white shadow-[0_20px_40px_-24px_rgba(0,0,0,0.9)] sm:p-7">
         <div className="flex items-center justify-between gap-3 border-b border-white/10 pb-5">
-          <p className="text-[13px] font-extrabold uppercase tracking-[0.16em] text-gold">
+          <p className="text-[13px] font-extrabold uppercase tracking-[0.16em] text-brand-100">
             {wallet.coin} ({wallet.network}) network
           </p>
           <span className="rounded-lg border border-emerald-400/30 bg-emerald-400/10 px-3 py-1 font-mono text-[11px] font-bold uppercase text-emerald-300">
@@ -434,7 +434,7 @@ function PaymentStep({
           <button
             type="button"
             onClick={() => copy(wallet.address)}
-            className="shrink-0 rounded-lg bg-gold px-4 py-2 font-mono text-[12px] font-bold uppercase text-ink transition-opacity hover:opacity-90"
+            className="shrink-0 rounded-lg bg-brand-600 px-4 py-2 font-mono text-[12px] font-bold uppercase text-white transition-opacity hover:opacity-90"
           >
             {copied ? 'Copied' : 'Copy'}
           </button>
@@ -470,7 +470,7 @@ function PaymentStep({
         onDrop={onDrop}
         className={cn(
           'mt-3 flex w-full flex-col items-center rounded-3xl border-2 border-dashed px-5 py-8 text-center transition-colors',
-          dragging ? 'border-gold bg-gold/5' : 'border-gold/60 bg-[#fafafa] hover:bg-gold/5'
+          dragging ? 'border-brand-600 bg-brand-50' : 'border-brand-300 bg-[#fafafa] hover:bg-brand-50'
         )}
       >
         {preview ? (
@@ -506,7 +506,7 @@ function PaymentStep({
 function FiledStep({ wallet, amount, onDone }: { wallet: Wallet; amount: number; onDone: () => void }) {
   return (
     <div className="mt-7">
-      <p className="flex items-start gap-3 rounded-3xl border border-gold/20 bg-[#1c1c1c] px-6 py-5 text-[13px] font-extrabold uppercase leading-relaxed tracking-[0.12em] text-gold">
+      <p className="flex items-start gap-3 rounded-3xl border border-brand-700/30 bg-brand-900 px-6 py-5 text-[13px] font-extrabold uppercase leading-relaxed tracking-[0.12em] text-brand-100">
         <CheckIcon className="mt-0.5 h-4 w-4 shrink-0" />
         Your strategic deposit request has been submitted and is pending verification!
       </p>
@@ -525,11 +525,11 @@ function FiledStep({ wallet, amount, onDone }: { wallet: Wallet; amount: number;
       </div>
 
       <dl className="mt-8 space-y-5 rounded-3xl border border-black/[0.04] bg-[#fafafa] p-5 sm:p-6">
-        <div className="flex items-center justify-between gap-4 border-b-[1.5px] border-ink pb-2">
+        <div className="flex items-center justify-between gap-4 border-b-[1.5px] border-brand-100 pb-2">
           <dt className="text-[12px] font-bold uppercase tracking-[0.16em] text-subtle">Deposit amount</dt>
           <dd className="font-mono text-[18px] font-bold text-ink">{formatCurrency(amount)}</dd>
         </div>
-        <div className="flex items-center justify-between gap-4 border-b-[1.5px] border-ink pb-2">
+        <div className="flex items-center justify-between gap-4 border-b-[1.5px] border-brand-100 pb-2">
           <dt className="text-[12px] font-bold uppercase tracking-[0.16em] text-subtle">Payment coin</dt>
           <dd className="text-[15px] font-black uppercase text-ink">
             {wallet.coin} ({wallet.network})
@@ -537,7 +537,7 @@ function FiledStep({ wallet, amount, onDone }: { wallet: Wallet; amount: number;
         </div>
         <div className="flex items-center justify-between gap-4">
           <dt className="text-[12px] font-bold uppercase tracking-[0.16em] text-subtle">Request status</dt>
-          <dd className="rounded-lg bg-[#1c1c1c] px-3 py-1.5 text-[11px] font-extrabold uppercase tracking-[0.14em] text-gold">
+          <dd className="rounded-lg bg-brand-800 px-3 py-1.5 text-[11px] font-extrabold uppercase tracking-[0.14em] text-brand-100">
             Pending review
           </dd>
         </div>
@@ -546,7 +546,7 @@ function FiledStep({ wallet, amount, onDone }: { wallet: Wallet; amount: number;
       <button
         type="button"
         onClick={onDone}
-        className="mt-7 w-full rounded-2xl bg-[#1c1c1c] px-6 py-5 text-[13px] font-extrabold uppercase tracking-[0.18em] text-white transition-colors hover:bg-black"
+        className="mt-7 w-full rounded-2xl bg-brand-700 px-6 py-5 text-[13px] font-extrabold uppercase tracking-[0.18em] text-white transition-colors hover:bg-brand-800"
       >
         Return to portfolio
       </button>
