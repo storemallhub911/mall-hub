@@ -38,9 +38,9 @@ export function Hero() {
             <ul className="hidden items-center gap-6 text-[12px] text-white/70 md:flex">
               {NAV.map((item) => (
                 <li key={item.href}>
-                  <a href={item.href} className="transition hover:text-white">
-                    {item.label}
-                  </a>
+                  <Link href={link.href} className="hover:text-white">
+  {link.label}
+</Link>
                 </li>
               ))}
             </ul>
