@@ -1,5 +1,6 @@
 'use client';
 
+import { useCallback, useEffect, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Logo } from '@/components/layout/Logo';
@@ -9,11 +10,11 @@ import { UnreadBadge, useUnread } from '@/components/messages/UnreadProvider';
 import { cn } from '@/lib/cn';
 import { adminNavFor } from '@/lib/nav';
 import { ROLE_LABELS } from './ui';
+import { api } from '@/lib/api';
+import { usePolling } from '@/hooks/usePolling';
 
-/**
- * Admin sidebar, styled like the member sidebar. Always visible from `lg`;
- * below that it is a drawer that `AdminShell` slides in and out.
- */
+const FINANCIALS_POLL_MS = 20000;
+
 export function AdminSidebar({
   open,
   onClose,
@@ -24,7 +25,29 @@ export function AdminSidebar({
   const pathname = usePathname();
   const { user, logout } = useSession();
   const { counts } = useUnread();
+
+  const [pendingFinancials, setPendingFinancials] = useState(0);
+
   const handle = user?.username || user?.loginEmail.split('@')[0] || '';
+
+  const refreshFinancials = useCallback(async () => {
+    const result = await api.admin.requests({
+      type: 'deposit',
+      scope: 'active',
+      offset: 0,
+    });
+
+    const depositCount = result.pending?.deposit ?? 0;
+    const withdrawalCount = result.pending?.withdrawal ?? 0;
+
+    setPendingFinancials(depositCount + withdrawalCount);
+  }, []);
+
+  useEffect(() => {
+    refreshFinancials().catch(() => {});
+  }, [refreshFinancials]);
+
+  usePolling(refreshFinancials, FINANCIALS_POLL_MS);
 
   return (
     <aside
@@ -41,6 +64,7 @@ export function AdminSidebar({
             Admin portal
           </p>
         </Link>
+
         <button
           type="button"
           onClick={onClose}
@@ -55,6 +79,7 @@ export function AdminSidebar({
         {adminNavFor(user?.role).map(({ slug, label, icon: Icon, unread }) => {
           const href = `/admin/${slug}`;
           const isActive = pathname.startsWith(href);
+
           return (
             <Link
               key={slug}
@@ -68,7 +93,18 @@ export function AdminSidebar({
               )}
             >
               <Icon className="h-[19px] w-[19px] shrink-0" />
+
               <span className="flex-1">{label}</span>
+
+              {slug === 'financials' && pendingFinancials > 0 && (
+                <span
+                  aria-label={`${pendingFinancials} pending financial requests`}
+                  className="inline-flex h-5 min-w-[20px] items-center justify-center rounded-full bg-gold px-1.5 text-[11px] font-semibold leading-none text-ink"
+                >
+                  {pendingFinancials > 99 ? '99+' : pendingFinancials}
+                </span>
+              )}
+
               {unread && <UnreadBadge count={counts.count} />}
             </Link>
           );
@@ -80,10 +116,16 @@ export function AdminSidebar({
           <div className="flex h-[38px] w-[38px] shrink-0 items-center justify-center rounded-full bg-white/10 text-brand-300">
             <UserIcon className="h-[18px] w-[18px]" />
           </div>
+
           <div className="min-w-0 flex-1">
-            <p className="truncate text-[13px] font-medium text-white">@{handle}</p>
-            <p className="truncate text-[11px] text-white/45">{user ? ROLE_LABELS[user.role] : ''}</p>
+            <p className="truncate text-[13px] font-medium text-white">
+              @{handle}
+            </p>
+            <p className="truncate text-[11px] text-white/45">
+              {user ? ROLE_LABELS[user.role] : ''}
+            </p>
           </div>
+
           <button
             type="button"
             onClick={logout}
