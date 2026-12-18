@@ -1,6 +1,19 @@
-MALLHUB — PRIVACY POLICY
+export default function PrivacyPolicyPage() {
+  return (
+    <main className="min-h-screen bg-white px-6 py-16 text-gray-800">
+      <div className="mx-auto max-w-4xl">
+        <h1 className="mb-4 text-3xl font-bold text-green-700">
+          MALLHUB — PRIVACY POLICY
+        </h1>
 
-Last Updated: December 18, 2026
+        <p className="mb-8 text-sm text-gray-500">
+          Last Updated: December 18, 2026
+        </p>
+
+        <section className="space-y-6">
+          <div>
+            <h2 className="mb-2 text-xl font-semibold">1. Introduction</h2>
+            <p>
 
 1. Introduction
 
@@ -223,6 +236,7 @@ Company: MallHub Technologies LLC
 Address: 14 Maple Street, Austin, TX 78701, USA
 Country: United States
 Jurisdiction: Texas, USA
+Email: privacy@mallhubstore.com
 
 The contact information above is fictional demonstration information for this university project.
 
@@ -232,3 +246,12 @@ By accessing or using MallHub, users acknowledge that they have reviewed this Pr
 
 MallHub Technologies LLC
 AI-Powered Product Discovery & Marketplace Platform
+            </p>
+          </div>
+
+          {/* Add the remaining policy sections here */}
+        </section>
+      </div>
+    </main>
+  );
+}
