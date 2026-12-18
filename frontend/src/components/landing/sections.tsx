@@ -36,12 +36,13 @@ export function Hero() {
           <nav className="flex items-center gap-6 rounded-[12px] border border-white/10 bg-white/[0.04] px-4 py-2.5 backdrop-blur">
             <LogoMark className="h-6 w-9" />
             <ul className="hidden items-center gap-6 text-[12px] text-white/70 md:flex">
-              {NAV.map((item) => (
-                <li key={item.href}>
-                  <Link href={link.href} className="hover:text-white">
-  {link.label}
-</Link>
-                </li>
+  {NAV.map((item) => (
+  <li key={item.href}>
+    <Link href={item.href} className="hover:text-white">
+      {item.label}
+    </Link>
+  </li>
+))}
               ))}
             </ul>
           </nav>
