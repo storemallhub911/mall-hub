@@ -177,9 +177,14 @@ export const CrownIcon = (p: IconProps) => (
 );
 
 export const LogoMark = (p: IconProps) => (
-  <svg viewBox="0 0 48 32" fill="currentColor" width={44} height={30} {...p}>
-    <path d="..." />
-  </svg>
+  <img
+    src="/logo1.svg"
+    alt="MallHub"
+    width={44}
+    height={30}
+    className={p.className}
+    style={p.style}
+  />
 );
 
 
