@@ -1,17 +1,24 @@
-import { LogoMark } from '@/components/ui/Icons';
-import { cn } from '@/lib/cn';
-
-export function Logo({
+export const LogoMark = ({
   className,
-  markClassName,
-}: {
-  className?: string;
-  markClassName?: string;
-}) {
-  return (
-    <div className={cn('flex items-center gap-3', className)}>
-      <LogoMark className={cn('shrink-0', markClassName)} />
-      <span className="text-[17px] font-medium leading-[1.15] tracking-tight">MallHub</span>
-    </div>
-  );
-}
+  style,
+  ...props
+}: HTMLAttributes<HTMLSpanElement>) => (
+  <span
+    {...props}
+    aria-hidden="true"
+    className={`block shrink-0 ${className ?? ''}`}
+    style={{
+      display: 'block',
+      backgroundColor: 'currentColor',
+      WebkitMaskImage: "url('/logo1.svg')",
+      maskImage: "url('/logo1.svg')",
+      WebkitMaskRepeat: 'no-repeat',
+      maskRepeat: 'no-repeat',
+      WebkitMaskPosition: 'center',
+      maskPosition: 'center',
+      WebkitMaskSize: 'contain',
+      maskSize: 'contain',
+      ...style,
+    }}
+  />
+);
