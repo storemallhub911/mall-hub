@@ -29,7 +29,7 @@ export function Hero() {
       <section
         className="relative isolate overflow-hidden rounded-[18px] bg-[#030303] bg-cover bg-center text-white"
         style={{
-          backgroundImage: "url('/Container(1).jpg')",
+          backgroundImage: "url('/Container (1).jpg')",
         }}
       >
         <div className="absolute inset-0 -z-10 bg-black/35" />
