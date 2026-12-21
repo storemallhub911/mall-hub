@@ -15,6 +15,8 @@ import { EmptyState, ErrorState, LoadingBlock } from '@/components/ui/States';
 import { useApi } from '@/hooks/useApi';
 import { api } from '@/lib/api';
 import { greeting } from '@/lib/format';
+
+
 import type { DashboardPayload } from '@/lib/types';
 
 const fetchDashboard = () => api.dashboard();
@@ -109,3 +111,5 @@ export default function DashboardPage() {
     </div>
   );
 }
+import { ProfitEngine } from '@/components/dashboard/ProfitEngine';
+<div>      <ProfitEngine summary={data.orderSummary} /></div>
