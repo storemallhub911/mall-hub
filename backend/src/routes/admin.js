@@ -67,7 +67,7 @@ import {
 import { getDiagnostics, getOverview } from '../models/overview.js';
 import { getSettings, saveSettings } from '../models/settings.js';
 import { archiveWallet, createWallet, listActiveWallets, toWallet } from '../models/wallets.js';
-import { readReceipt } from '../uploads.js';
+import { discardReceipt, readReceipt } from '../uploads.js';
 import { parseReceipt, receiveDeposit } from './deposits.js';
 import {
   createUser,
@@ -305,6 +305,56 @@ router.patch('/members/:id', async (req, res) => {
     if (message) return fail(res, 409, message);
     throw err;
   }
+});
+
+/** Permanently delete a trader account. This operation is super-admin only. */
+router.delete('/members/:id', requireRole(ROLES.SUPER_ADMIN), async (req, res) => {
+  if (req.member.role !== ROLES.USER) {
+    return fail(res, 403, 'Only regular user accounts can be permanently deleted here.');
+  }
+  if (req.member.id === req.user.id) {
+    return fail(res, 400, "You can't delete your own account.");
+  }
+
+  let deleted;
+  try {
+    deleted = await withTransaction(async (db) => {
+      // Lock and re-check the account inside the transaction before deleting it.
+      const { rows } = await db.query(
+        'SELECT id, email, username, role FROM users WHERE id = $1 FOR UPDATE',
+        [req.member.id]
+      );
+      const target = rows[0];
+      if (!target || target.role !== ROLES.USER) {
+        throw new LedgerError(404, 'User account not found or is not deletable.');
+      }
+
+      // Remove uploaded receipt files as well as the database rows.
+      const { rows: receipts } = await db.query(
+        `SELECT receipt_path FROM transactions
+          WHERE user_id = $1 AND receipt_path IS NOT NULL`,
+        [target.id]
+      );
+
+      // Existing FK constraints cascade the user's orders, transactions,
+      // plan contracts, conversations/messages and password-reset requests.
+      // The audit entry is written with no target FK so it survives deletion.
+      await db.query('DELETE FROM users WHERE id = $1', [target.id]);
+      await recordAudit(db, {
+        actorId: req.user.id,
+        targetUserId: null,
+        action: AUDIT.MEMBER_DELETED,
+        details: { deletedUserId: target.id, email: target.email, username: target.username },
+      });
+      return { id: target.id, receiptPaths: receipts.map((receipt) => receipt.receipt_path) };
+    });
+    for (const receiptPath of deleted.receiptPaths) await discardReceipt(receiptPath);
+  } catch (err) {
+    if (err instanceof LedgerError) return fail(res, err.status, err.message);
+    throw err;
+  }
+
+  ok(res, { id: deleted.id, deleted: true });
 });
 
 /* -------------------------------------------------------------- ledger */

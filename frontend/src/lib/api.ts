@@ -235,6 +235,9 @@ resetPassword: (body: { requestToken: string; password: string }) =>
         method: 'PATCH',
         body,
       }),
+    /** Permanently deletes a regular user account; backend restricts this to super-admins. */
+    deleteMember: (id: string) =>
+      request<{ id: string; deleted: boolean }>(`/admin/members/${id}`, { method: 'DELETE' }),
 
     transactions: (id: string) =>
       request<LedgerEntry[]>(`/admin/members/${id}/transactions`),

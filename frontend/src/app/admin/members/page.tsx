@@ -12,7 +12,7 @@ import {
   MemberInitial,
   RoleBadge,
 } from '@/components/admin/ui';
-import { EditIcon, UserPlusIcon } from '@/components/ui/Icons';
+import { EditIcon, TrashIcon, UserPlusIcon } from '@/components/ui/Icons';
 import { EmptyState, ErrorState, Skeleton } from '@/components/ui/States';
 import { useDebounced } from '@/hooks/useDebounced';
 import { usePagedList } from '@/hooks/usePagedList';
@@ -32,6 +32,9 @@ export default function MembersPage() {
   const [query, setQuery] = useState('');
   const [addedBy, setAddedBy] = useState('');
   const [adding, setAdding] = useState(false);
+  const [deleteTarget, setDeleteTarget] = useState<Member | null>(null);
+  const [deleting, setDeleting] = useState(false);
+  const [deleteError, setDeleteError] = useState<string | null>(null);
   const q = useDebounced(query.trim());
   const columns = isSuperAdmin ? SUPER_COLUMNS : COLUMNS;
 
@@ -120,7 +123,12 @@ export default function MembersPage() {
                       </tr>
                     ))
                   : items.map((member) => (
-                      <MemberRow key={member.id} member={member} showOwner={isSuperAdmin} />
+                      <MemberRow
+                        key={member.id}
+                        member={member}
+                        showOwner={isSuperAdmin}
+                        onDelete={isSuperAdmin ? () => { setDeleteError(null); setDeleteTarget(member); } : undefined}
+                      />
                     ))}
               </tbody>
             </table>
@@ -151,11 +159,64 @@ export default function MembersPage() {
           router.push(`/admin/members/${member.id}`);
         }}
       />
+      {deleteTarget && (
+        <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/55 p-4" role="presentation">
+          <section
+            role="alertdialog"
+            aria-modal="true"
+            aria-labelledby="delete-member-title"
+            aria-describedby="delete-member-description"
+            className="w-full max-w-md rounded-2xl border border-line bg-white p-6 shadow-2xl"
+          >
+            <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-full bg-red-50 text-red-600">
+              <TrashIcon className="h-5 w-5" />
+            </div>
+            <h2 id="delete-member-title" className="text-lg font-semibold text-ink">Permanently delete this account?</h2>
+            <p id="delete-member-description" className="mt-2 text-sm leading-6 text-muted">
+              You are about to delete <span className="font-semibold text-ink">{deleteTarget.displayName}</span> ({deleteTarget.loginEmail}).
+              Their account and associated application data will be permanently removed. This cannot be undone.
+            </p>
+            <p className="mt-3 rounded-xl bg-red-50 px-3 py-2 text-xs leading-5 text-red-700">
+              Financial and transaction records may be subject to legal retention requirements. Confirm that deletion is appropriate before continuing.
+            </p>
+            {deleteError && <p className="mt-3 text-sm text-red-600">{deleteError}</p>}
+            <div className="mt-6 flex justify-end gap-3">
+              <button
+                type="button"
+                disabled={deleting}
+                onClick={() => setDeleteTarget(null)}
+                className="h-10 rounded-xl border border-line px-4 text-sm font-medium text-ink hover:bg-cream disabled:opacity-50"
+              >Cancel</button>
+              <button
+                type="button"
+                disabled={deleting}
+                onClick={async () => {
+                  setDeleting(true);
+                  setDeleteError(null);
+                  try {
+                    await api.admin.deleteMember(deleteTarget.id);
+                    setDeleteTarget(null);
+                    await reload();
+                  } catch (error) {
+                    setDeleteError(error instanceof Error ? error.message : 'Could not delete this account.');
+                  } finally {
+                    setDeleting(false);
+                  }
+                }}
+                className="inline-flex h-10 items-center gap-2 rounded-xl bg-red-600 px-4 text-sm font-semibold text-white hover:bg-red-700 disabled:cursor-not-allowed disabled:opacity-60"
+              >
+                <TrashIcon className="h-4 w-4" />
+                {deleting ? 'Deleting…' : 'Permanently delete'}
+              </button>
+            </div>
+          </section>
+        </div>
+      )}
     </div>
   );
 }
 
-function MemberRow({ member, showOwner }: { member: Member; showOwner: boolean }) {
+function MemberRow({ member, showOwner, onDelete }: { member: Member; showOwner: boolean; onDelete?: () => void }) {
   return (
     <tr className="transition-colors hover:bg-cream/70">
       <td className="py-4 pl-6 pr-6">
@@ -194,6 +255,17 @@ function MemberRow({ member, showOwner }: { member: Member; showOwner: boolean }
           <EditIcon className="h-4 w-4" />
           Manage
         </Link>
+        {onDelete && member.role === 'user' && (
+          <button
+            type="button"
+            onClick={onDelete}
+            aria-label={`Delete ${member.displayName}`}
+            title="Permanently delete account"
+            className="ml-2 inline-flex h-9 w-9 items-center justify-center rounded-xl border border-red-200 bg-white text-red-600 transition-colors hover:border-red-400 hover:bg-red-50"
+          >
+            <TrashIcon className="h-4 w-4" />
+          </button>
+        )}
       </td>
     </tr>
   );
