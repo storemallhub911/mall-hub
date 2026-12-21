@@ -18,7 +18,7 @@ export const tutorial = {
   eyebrow: 'Arbitrage Tutorial',
   title: 'How can I earn with "MallHub"?',
   body:
-    'It is simple! Access the "Products" screen to view current active Amazon store items. Make a wholesale "Purchase" on eligible lots, then pivot straight to the "Sell Products" tab to broadcast them as completed items. We immediately pay back your Initial Price plus the arbitrage margin straight into your ledger balance.',
+    'It is simple! Access the "Products" screen to view current active products from Amazon, Aliexpress, AliBaba, Ebay, Etsy, Shopify, Wallmart, and other bigger Ecommerce Hubs. Make a wholesale "Purchase" on eligible lots, then pivot straight to the "Sell Products" tab to broadcast them as completed items. We immediately pay back your Initial Price plus the arbitrage margin straight into your ledger balance.',
 };
 
 export const capabilities = [
@@ -95,13 +95,13 @@ export const faq = [
     id: 'unlock',
     question: 'Why can’t I see any orders yet?',
     answer:
-      'Orders assigned to you stay hidden until your first deposit is approved. Open Deposit, pay into one of the listed company wallets and upload the receipt — once an admin approves it, your queue unlocks.',
+      'Orders assigned to you stay hidden until your first deposit is approved. Head to Deposit section and add funds to your stores wallet by simply depositing assets over the listed company wallets and upload the receipt — once it completes the network transations and approved by the blockchain of the network, your products queue unlocked and you can see the triggered products.',
   },
   {
     id: 'deposit-time',
     question: 'How long does a deposit take?',
     answer:
-      'Deposits stay Pending until an admin checks your receipt. Your balance moves only when the deposit is approved. You can follow every request under Deposit Records.',
+      'Deposits approval depends on the newtwork transaction time which you are using for the transactions and approval from the blockchain behind the newtork. It takes around 30 to 45 minutes to approved the deposit and updating your stores balance. You can follow every request under Deposit Records.',
   },
   {
     id: 'purchase-sell',
