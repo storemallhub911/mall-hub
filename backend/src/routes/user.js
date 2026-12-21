@@ -9,7 +9,19 @@
  */
 import { Router } from 'express';
 import * as db from '../data/demo.js';
-import { listOrdersForUser, purchaseOrder, sellOrder, toTraderOrder } from '../models/orders.js';
+import {
+
+  listOrdersForUser,
+
+  purchaseOrder,
+
+  sellOrder,
+
+  toTraderOrder,
+
+  getOrderSummaryForUser,
+
+} from '../models/orders.js';
 import { listBanners } from '../models/banners.js';
 import { activatePlan, listContractsForUser, listPlans } from '../models/plans.js';
 import {
@@ -60,7 +72,30 @@ router.get('/deposits/live', (req, res) => ok(res, db.liveDeposits));
  * empty and `meta.depositRequired` is true — until the trader has at least
  * one approved deposit.
  */
-router.get('/products', async (req, res) => {
+router.get('/dashboard', async (req, res) => {
+  const [
+    banners,
+    settings,
+    orderSummary,
+  ] = await Promise.all([
+    listBanners(),
+    getSettings(),
+    getOrderSummaryForUser(req.user.id),
+  ]);
+
+  ok(res, {
+    user: req.user,
+    stats: db.dashboardStats,
+    balance: req.user.balance,
+    tutorial: db.tutorial,
+    capabilities: db.capabilities,
+    banners,
+    supportUrl: settings.telegramSupportUrl,
+    topEarners: db.topEarners,
+
+    orderSummary,
+  });
+});
   const unlocked = await hasApprovedDeposit(req.user.id);
   const orders = unlocked ? (await listOrdersForUser(req.user.id)).map(toTraderOrder) : [];
 
