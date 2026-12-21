@@ -19,7 +19,7 @@ export default function HelpPage() {
   return (
     <div className="space-y-6 lg:space-y-8">
       <SubPageHeader
-        title="Help & platform FAQ"
+        title="Helps & platform FAQ"
         description="How deposits, orders and withdrawals work."
       />
 
