@@ -5,15 +5,15 @@ export function AuthHero() {
   return (
     <div className="relative isolate flex flex-col overflow-hidden bg-white lg:min-h-screen">
 
-      {/* Uploaded background image with rounded corners and spacing */}
-      <div className="absolute inset-x-3 bottom-3 top-3 z-0 overflow-hidden rounded-2xl">
+      {/* Background image with extra rounded corners */}
+      <div className="absolute inset-[5%] z-0 overflow-hidden rounded-[50px]">
         <Image
           src="/Frame 1618873252 (1).png"
           alt="MallHub"
           fill
           priority
           sizes="(min-width: 1024px) 50vw, 100vw"
-          className="rounded-2xl object-cover"
+          className="object-cover"
         />
       </div>
 
