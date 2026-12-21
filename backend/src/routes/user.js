@@ -49,19 +49,7 @@ const router = Router();
  * `banners` is the admin-managed list from the Banners section;
  * `supportUrl` is the Telegram link from Wallets & Support (or null).
  */
-router.get('/dashboard', async (req, res) => {
-  const [banners, settings] = await Promise.all([listBanners(), getSettings()]);
-  ok(res, {
-    user: req.user,
-    stats: db.dashboardStats,
-    balance: req.user.balance,
-    tutorial: db.tutorial,
-    capabilities: db.capabilities,
-    banners,
-    supportUrl: settings.telegramSupportUrl,
-    topEarners: db.topEarners,
-  });
-});
+
 
 router.get('/deposits/live', (req, res) => ok(res, db.liveDeposits));
 
@@ -96,6 +84,7 @@ router.get('/dashboard', async (req, res) => {
     orderSummary,
   });
 });
+router.get('/products', async (req, res) => {
   const unlocked = await hasApprovedDeposit(req.user.id);
   const orders = unlocked ? (await listOrdersForUser(req.user.id)).map(toTraderOrder) : [];
 
