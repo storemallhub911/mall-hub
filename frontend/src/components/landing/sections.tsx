@@ -240,8 +240,8 @@ export function PlatformPreview() {
 
 const WHY = [
   {
-    title: 'Clear Ownership',
-    body: 'Every member, plan and product belongs to the admin who created it, so each team only sees and manages its own records.',
+    title: 'End to End encrypted',
+    body: 'Every member, plan and product belongs to its own ownership who created it, user only sees and manages its own records.',
   },
   {
     title: 'Structured Order Flow',
@@ -252,8 +252,8 @@ const WHY = [
     body: 'Each purchase, sale, adjustment and settlement is recorded as a transaction you can review at any time.',
   },
   {
-    title: 'Admin Oversight',
-    body: 'Deposits, withdrawals and plan requests go through an approval queue, and every admin action is written to an audit log.',
+    title: 'User Oversight',
+    body: 'Deposits, withdrawals and plan requests go through an approval queue, and every record is written to an audit in history.',
   },
 ];
 
@@ -285,7 +285,7 @@ export function WhyMallHub() {
 /* ------------------------------------------------------- how it works */
 
 const STEPS = [
-  { title: 'Fund Your Demo Balance', body: 'Submit a simulated deposit request, which an administrator reviews and approves.' },
+  { title: 'Fund Your Balance', body: 'Submit a simulated deposit request, which an automated system reviews and approves.' },
   { title: 'Purchase Product Lots', body: 'Pick an assigned product order and purchase it from your available balance.' },
   { title: 'List And Sell', body: 'Move purchased items to the sell queue and complete the sale.' },
   {
@@ -304,7 +304,7 @@ export function HowItWorks() {
           <span className="h-px flex-1 bg-white/10" />
         </div>
         <h2 className="mt-14 max-w-[460px] text-[32px] font-normal leading-[1.1] tracking-tight sm:text-[42px]">
-          How The MallHub Workflow Works
+          How The MallHub Workflow Works?
         </h2>
 
         <div className="mt-12 grid items-center gap-10 lg:grid-cols-[1fr_2fr]">
