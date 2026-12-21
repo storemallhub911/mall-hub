@@ -8,7 +8,7 @@ export function AuthHero() {
       {/* Background image with 2px spacing on all sides */}
       <div className="absolute inset-[2px] z-0 overflow-hidden">
         <Image
-          src="/Frame 1618873252 (1).png"
+          src="/image12.png"
           alt="MallHub"
           fill
           priority
