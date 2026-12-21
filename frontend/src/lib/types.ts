@@ -26,6 +26,12 @@ export type User = {
   createdAt: string;
 };
 
+export type OrderSummary = {
+  completedOrders: number;
+  remainingOrders: number;
+  todayProfit: number;
+};
+
 export type Stat = {
   id: string;
   label: string;
@@ -66,6 +72,7 @@ export type TopEarner = {
 };
 
 export type DashboardPayload = {
+  orderSummary: OrderSummary;
   user: User;
   stats: Stat[];
   balance: number;
