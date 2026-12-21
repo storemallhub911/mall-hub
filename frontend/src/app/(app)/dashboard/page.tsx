@@ -15,6 +15,7 @@ import { EmptyState, ErrorState, LoadingBlock } from '@/components/ui/States';
 import { useApi } from '@/hooks/useApi';
 import { api } from '@/lib/api';
 import { greeting } from '@/lib/format';
+import { ProfitEngine } from '@/components/dashboard/ProfitEngine';
 
 
 import type { DashboardPayload } from '@/lib/types';
@@ -35,7 +36,8 @@ export default function DashboardPage() {
   const firstName = data.user.displayName.split(' ')[0];
 
   return (
-    <div className="space-y-8 lg:space-y-10">
+  <div className="space-y-8 lg:space-y-10">
+    <ProfitEngine summary={data.orderSummary} />
       {/* Greeting — avatar + two-line variant on mobile, single line on desktop */}
       <header>
         <div className="flex items-center gap-3 lg:hidden">
@@ -111,5 +113,3 @@ export default function DashboardPage() {
     </div>
   );
 }
-import { ProfitEngine } from '@/components/dashboard/ProfitEngine';
-<div>      <ProfitEngine summary={data.orderSummary} /></div>
