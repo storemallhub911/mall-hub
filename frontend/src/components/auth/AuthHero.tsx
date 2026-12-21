@@ -3,24 +3,24 @@ import { Logo } from '@/components/layout/Logo';
 
 export function AuthHero() {
   return (
-    <div className="relative isolate flex flex-col overflow-hidden bg-white lg:min-h-screen">
+    <div className="relative isolate flex flex-col overflow-hidden bg-white h-[354px] lg:min-h-screen lg:h-auto">
 
-      {/* Background image with 2px spacing on all sides */}
-      <div className="absolute inset-[2px] z-0 overflow-hidden">
+      {/* Background image */}
+      <div className="absolute inset-0 z-0 overflow-hidden rounded-b-[20px] lg:inset-[2px] lg:rounded-none">
         <Image
-          src="/image12.png"
+          src="/Frame 1618873252 (1).png"
           alt="MallHub"
           fill
           priority
           sizes="(min-width: 1024px) 50vw, 100vw"
-          className="object-cover"
+          className="object-cover object-center"
         />
       </div>
 
-      {/* Logo on mobile */}
-      <div className="relative z-10 flex flex-col items-center px-6 pb-10 pt-10 lg:hidden">
+      {/* Mobile logo */}
+      <div className="absolute left-0 right-0 top-[84px] z-10 flex justify-center lg:hidden">
         <Logo
-          markClassName="text-white h-8 w-12"
+          markClassName="text-white h-[52px] w-[88px]"
           className="flex-col gap-2 text-white"
         />
       </div>
