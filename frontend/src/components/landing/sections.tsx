@@ -26,29 +26,34 @@ const lightButton =
 export function Hero() {
   return (
     <div className="p-2 sm:p-3">
-      <section className="relative isolate overflow-hidden rounded-[18px] bg-[#030303] text-white">
-        <div className="absolute inset-0 -z-10 bg-[radial-gradient(90%_80%_at_0%_100%,#123B29_0%,#0A1D14_45%,#030303_80%)]" />
-        <OrbitGlobe className="absolute -right-24 top-16 -z-10 w-[640px] max-w-none opacity-80 sm:-right-10 lg:right-0 lg:top-6 lg:w-[720px]" />
-
-      
+      <section
+        className="relative isolate overflow-hidden rounded-[18px] bg-[#030303] bg-cover bg-center text-white"
+        style={{
+          backgroundImage: "url('/Container(1).jpg')",
+        }}
+      >
+        <div className="absolute inset-0 -z-10 bg-black/35" />
 
         <header className="flex items-center justify-between gap-4 px-4 pt-4 sm:px-6">
           <nav className="flex items-center gap-6 rounded-[12px] border border-white/10 bg-white/[0.04] px-4 py-2.5 backdrop-blur">
             <LogoMark className="h-6 w-9" />
+
             <ul className="hidden items-center gap-6 text-[12px] text-white/70 md:flex">
-  {NAV.map((item) => (
-  <li key={item.href}>
-    <Link href={item.href} className="hover:text-white">
-      {item.label}
-    </Link>
-  </li>
-))}
+              {NAV.map((item) => (
+                <li key={item.href}>
+                  <Link href={item.href} className="hover:text-white">
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </nav>
+
           <div className="flex items-center gap-4 text-[13px]">
             <Link href="/login" className="text-white/85 hover:text-white">
               Log In
             </Link>
+
             <Link href="/signup" className={lightButton}>
               Get Started <Arrow />
             </Link>
@@ -57,13 +62,18 @@ export function Hero() {
 
         <div className="px-5 pb-16 pt-28 sm:px-8 sm:pb-24 sm:pt-36 lg:pt-40">
           <h1 className="max-w-[640px] text-[38px] font-normal leading-[1.08] tracking-tight sm:text-[52px]">
-            <span className="text-white/60">Turn Global Products Into</span>{' '}
+            <span className="text-white/60">
+              Turn Global Products Into
+            </span>{' '}
             Smarter Resale Opportunities.
           </h1>
+
           <p className="mt-6 max-w-[460px] text-[13px] leading-relaxed text-white/80 sm:text-sm">
-            Our system analyzes product listings and pricing information from multiple major e-commerce marketplaces,
-            helping you discover products that may have attractive price differences.
+            Our system analyzes product listings and pricing information
+            from multiple major e-commerce marketplaces, helping you
+            discover products that may have attractive price differences.
           </p>
+
           <Link href="/signup" className={`${lightButton} mt-8 px-7 py-3.5`}>
             Get Started <Arrow />
           </Link>
