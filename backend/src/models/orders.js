@@ -238,3 +238,41 @@ export function removeOrderByAdmin({ orderId, userId, adminId }) {
     });
   });
 }
+/**
+ * Dashboard statistics for an individual user.
+ * All figures are calculated from actual database orders.
+ */
+export async function getOrderSummaryForUser(userId) {
+  const { rows } = await pool.query(
+    `
+    SELECT
+      COUNT(*) FILTER (
+        WHERE status = 'completed'
+      )::int AS completed_orders,
+
+      COUNT(*) FILTER (
+        WHERE status IN ('assigned', 'purchased')
+      )::int AS remaining_orders,
+
+      COALESCE(
+        SUM(
+          ROUND(price * profit_percentage / 100, 2)
+        ) FILTER (
+          WHERE status = 'completed'
+            AND completed_at >= date_trunc('day', now())
+        ),
+        0
+      )::numeric(14,2) AS today_profit
+
+    FROM orders
+    WHERE user_id = $1
+    `,
+    [userId]
+  );
+
+  return {
+    completedOrders: rows[0].completed_orders,
+    remainingOrders: rows[0].remaining_orders,
+    todayProfit: Number(rows[0].today_profit),
+  };
+}
