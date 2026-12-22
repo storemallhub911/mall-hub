@@ -165,7 +165,14 @@ function OrderItem({
         <div className="flex items-start gap-4">
           <div className="flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-line">
             {order.image ? (
-              <Image src={order.image} alt="" width={56} height={56} className="h-full w-full object-cover" />
+              <Image
+  unoptimized
+  src={order.image}
+  alt=""
+  width={56}
+  height={56}
+  className="h-full w-full object-cover"
+/>
             ) : (
               <BoxIcon className="h-6 w-6 text-subtle" />
             )}
