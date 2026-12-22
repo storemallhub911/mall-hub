@@ -18,8 +18,9 @@ export function CompletedOrders({ items }: { items: Product[] }) {
         <li key={order.id} className="flex items-center gap-4 px-4 py-4 sm:px-5">
           <div className="flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-cream">
             {order.image ? (
-              <Image
-                src={order.image}
+             <Image
+  unoptimized
+  src={order.image}
                 alt={order.name}
                 width={56}
                 height={56}
