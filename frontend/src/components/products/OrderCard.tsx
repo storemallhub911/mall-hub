@@ -77,8 +77,6 @@ export function OrderCard({
         {product.image ? (
           <Image
             src={product.image}
-            unoptimized
-            referrerPolicy="no-referrer"
             alt={product.name}
             width={420}
             height={420}
