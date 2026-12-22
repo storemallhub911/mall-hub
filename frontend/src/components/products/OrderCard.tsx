@@ -75,8 +75,9 @@ export function OrderCard({
 
       <div className="flex items-center justify-center bg-white px-6 py-8">
         {product.image ? (
-          <Image
-            src={product.image}
+         <Image
+  unoptimized
+  src={product.image}
             alt={product.name}
             width={420}
             height={420}
