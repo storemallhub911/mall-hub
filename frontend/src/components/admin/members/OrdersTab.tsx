@@ -229,6 +229,8 @@ function ContractRow({
         {product.image ? (
           <Image
             src={product.image}
+            unoptimized
+            referrerPolicy="no-referrer"
             alt=""
             width={80}
             height={80}

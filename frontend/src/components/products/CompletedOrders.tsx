@@ -20,6 +20,8 @@ export function CompletedOrders({ items }: { items: Product[] }) {
             {order.image ? (
               <Image
                 src={order.image}
+                unoptimized
+                referrerPolicy="no-referrer"
                 alt={order.name}
                 width={56}
                 height={56}

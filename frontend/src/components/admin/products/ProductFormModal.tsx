@@ -117,10 +117,11 @@ export function ProductFormModal({
           tone="soft"
           label="Image URL"
           type="url"
-          placeholder="https://images.unsplash.com/..."
+          placeholder="https://example.com/product-image.jpg"
           value={form.imageUrl}
           onChange={(e) => set('imageUrl')(e.target.value)}
         />
+        <p className="-mt-4 text-xs text-muted">Paste a direct HTTPS image link (not the webpage address). Images hosted on other websites are supported.</p>
         <AdminTextarea
           tone="soft"
           label="Product description"
